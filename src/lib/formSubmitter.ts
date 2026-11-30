@@ -156,12 +156,13 @@ export interface SubmitResult {
 const SAFE_EMAIL_DOMAINS = ["example.com", "example.org", "example.net"];
 
 /** Correo para el campo `emailAddress`, a partir del nombre de esa misma respuesta. */
-export function emailForProfile(form: ParsedForm, profile: Record<string, string>): string {
+export function emailForProfile(form: ParsedForm, profile: Record<string, string>, realDomains = false): string {
   const nameQ = form.questions.find((q) => isNameField(q));
-  const local = createNameState()
-    .randomEmailFromName(nameQ ? profile[nameQ.entry] : undefined)
-    .split("@")[0];
-  return `${local}@${pick(SAFE_EMAIL_DOMAINS)}`;
+  const email = createNameState().randomEmailFromName(nameQ ? profile[nameQ.entry] : undefined);
+  // Dominios reales (gmail, hotmail…) solo si el cliente lo pidió y confirmó
+  // que su formulario NO envía copia de las respuestas.
+  if (realDomains) return email;
+  return `${email.split("@")[0]}@${pick(SAFE_EMAIL_DOMAINS)}`;
 }
 
 function isLoginUrl(location: string): boolean {
@@ -282,6 +283,8 @@ const POST_TIMEOUT_MS = 12_000;
 export interface SubmitOptions {
   /** Espera entre abrir el formulario y enviarlo (ms). Por defecto 200–700 ms. */
   readDelayMs?: [number, number];
+  /** Correo del encuestado con dominios reales en vez de los de ejemplo. */
+  realEmails?: boolean;
 }
 
 /** GET view_url (para cookies reales) → espera → POST submit_url. */
@@ -292,7 +295,7 @@ export async function submitOne(
 ): Promise<SubmitResult> {
   const ua = pick(UA_POOL);
   const withEmail =
-    form.collectsEmail && !profile.emailAddress ? { ...profile, emailAddress: emailForProfile(form, profile) } : profile;
+    form.collectsEmail && !profile.emailAddress ? { ...profile, emailAddress: emailForProfile(form, profile, opts.realEmails === true) } : profile;
   const payload = buildPayload(form, withEmail);
   const [dMin, dMax] = opts.readDelayMs ?? [200, 700];
 

@@ -77,6 +77,8 @@ export type WebJob = {
   finished_at: string | null;
   /** El formulario pide correo ("Respuesta del usuario"): se envía uno generado (Ronda 14). */
   collects_email?: boolean;
+  /** Correos del campo "Recopilar correos" con dominios reales (el cliente lo eligió; ronda_51). */
+  real_emails?: boolean;
   /** Causa principal si el envío falló (ver FailureCode). */
   fail_code?: string | null;
   /** Prioridad manual en la cola (admin); mayor = antes. */

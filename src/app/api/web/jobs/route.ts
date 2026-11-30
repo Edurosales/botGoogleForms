@@ -35,6 +35,8 @@ interface CreateJobBody {
   qConfig?: unknown;
   acceptedTerms?: unknown;
   spreadMinutes?: unknown;
+  /** Correo del encuestado con dominios reales (gmail, hotmail…); por defecto, de ejemplo. */
+  realEmails?: unknown;
   dataRows?: unknown;
 }
 
@@ -414,6 +416,8 @@ export async function POST(request: Request) {
       terms_version: TERMS_VERSION,
       terms_accepted_at: new Date().toISOString(),
       collects_email: form.collectsEmail,
+      // Solo vale si el cliente marcó la casilla; si falta la columna (ronda_51), queda seguro.
+      real_emails: body.realEmails === true,
       last_seen_at: new Date().toISOString(),
       // Lapso de envío solo para envíos pagados (los gratis ocuparían la fila horas).
       // Nunca más largo que el tope de duración del envío.
@@ -424,7 +428,7 @@ export async function POST(request: Request) {
           ? Number(body.spreadMinutes)
           : 0,
     },
-    ["collects_email", "last_seen_at", "spread_minutes", "form_id", "data_rows"]
+    ["collects_email", "last_seen_at", "spread_minutes", "form_id", "data_rows", "real_emails"]
   );
   const { data: job, error } = await supa.from("web_jobs").insert(row).select().single<WebJob>();
 

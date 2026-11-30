@@ -49,6 +49,8 @@ interface FormView {
   title: string;
   description: string;
   numSections: number;
+  /** Google pide el correo del encuestado ("Recopilar correos"). */
+  collectsEmail?: boolean;
   questions: QuestionView[];
 }
 
@@ -197,6 +199,8 @@ export default function HerramientaClient({ initialUrl = "", paidOrder = "" }: {
   const [dataSet, setDataSet] = useState<DataSet | null>(null);
   /** Lapso de envío (minutos; 0 = lo antes posible). Solo con créditos. */
   const [spreadMinutes, setSpreadMinutes] = useState(0);
+  /** Correo del encuestado con gmail/hotmail… (por defecto, dominios de ejemplo: Google no le escribe a nadie real). */
+  const [realEmails, setRealEmails] = useState(false);
   const [customInstructions, setCustomInstructions] = useState("");
   const [qConfig, setQConfig] = useState<QConfMap>({});
   const [confirmUse, setConfirmUse] = useState(false);
@@ -574,7 +578,7 @@ export default function HerramientaClient({ initialUrl = "", paidOrder = "" }: {
       const res = await fetch("/api/web/jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formUrl: url, total, language, customInstructions: "", qConfig: effectiveQ, acceptedTerms: true, spreadMinutes, ...(dataSet ? { dataRows: dataSet.rows.slice(0, total) } : {}) }),
+        body: JSON.stringify({ formUrl: url, total, language, customInstructions: "", qConfig: effectiveQ, acceptedTerms: true, spreadMinutes, realEmails: realEmails && form?.collectsEmail === true, ...(dataSet ? { dataRows: dataSet.rows.slice(0, total) } : {}) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!data.ok && data.code === "ACTIVE_JOB" && data.activeJobId) {
@@ -887,6 +891,19 @@ export default function HerramientaClient({ initialUrl = "", paidOrder = "" }: {
                     {tr("Cada envío termina en máximo {m} min (formularios de hasta 25 preguntas: 5 min; más grandes: 10 min).", {
                       m: maxJobMinutes(form.questions.length),
                     })}
+                  </p>
+                </div>
+              )}
+              {form.collectsEmail && (
+                <div className="field">
+                  <div className="check">
+                    <input id="real-emails" type="checkbox" checked={realEmails} onChange={(e) => setRealEmails(e.target.checked)} />
+                    <label htmlFor="real-emails">{tr("Usar correos con dominios reales (gmail, hotmail…)")}</label>
+                  </div>
+                  <p className="fine">
+                    {realEmails
+                      ? tr("Márcalo solo si tu formulario NO envía a los encuestados una copia de sus respuestas: si la envía, Google les escribiría a personas reales.")
+                      : tr("Tu formulario pide el correo del encuestado. Por seguridad usamos correos de ejemplo (nombre.apellido@example.com), así Google no le escribe a nadie real.")}
                   </p>
                 </div>
               )}

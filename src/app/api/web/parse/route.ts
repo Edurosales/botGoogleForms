@@ -132,6 +132,7 @@ export async function POST(request: Request) {
       title: form.title,
       description: form.description,
       numSections: form.numSections,
+      collectsEmail: form.collectsEmail,
       requiredCount: required,
       questions: form.questions.map((q) => ({
         entry: q.entry,

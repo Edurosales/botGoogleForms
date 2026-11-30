@@ -557,7 +557,7 @@ export async function advanceJob(job: WebJob): Promise<AdvanceResult> {
   const batch = generatedSoFar.slice(alreadyDone, alreadyDone + room);
 
   const cancelled = cancelWatch(job.id);
-  const results: SubmitResult[] = await runPool(batch, SUBMIT_CONCURRENCY, tickStart + SUBMIT_BUDGET_MS, (profile) => submitOne(form, profile), cancelled);
+  const results: SubmitResult[] = await runPool(batch, SUBMIT_CONCURRENCY, tickStart + SUBMIT_BUDGET_MS, (profile) => submitOne(form, profile, { realEmails: job.real_emails === true }), cancelled);
   const okInBatch = results.filter((r) => r.ok).length;
   const failedInBatch = results.length - okInBatch;
   // Cancelado durante el paso: la cancelación ya devolvió el saldo sin contar
