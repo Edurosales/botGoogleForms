@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    siteName: "FormsBot",
     type: "website",
     title: "FormsBot — Prueba tu Google Form con respuestas automáticas",
     description: "Pega el link de tu Google Form y recibe respuestas de prueba en minutos.",

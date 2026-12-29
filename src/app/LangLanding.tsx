@@ -151,7 +151,7 @@ export function langMetadata(lang: Lang): Metadata {
     description: c.description,
     keywords: ["FormsBot", "Bot Forms", "BotForms", "Forms Bot", "Google Forms", "Google Form test", "form testing"],
     alternates: { canonical: `${SITE}/${lang}`, languages: ALTERNATES },
-    openGraph: { type: "website", title: c.title, description: c.description, url: `${SITE}/${lang}`, locale: lang, images: [`${SITE}/soft.png`] },
+    openGraph: { siteName: "FormsBot", type: "website", title: c.title, description: c.description, url: `${SITE}/${lang}`, locale: lang, images: [`${SITE}/soft.png`] },
   };
 }
 

@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "FormsBot — Rellena Google Forms automáticamente con IA",
+  title: { absolute: "Sobre FormsBot (Bot Forms) — Prueba tu propio Google Form" },
   description:
-    "Bot que rellena Google Forms con respuestas reales usando IA. 50 respuestas en menos de 2 minutos. Servicio desde S/25 o software por S/300. Lima, Perú.",
+    "FormsBot (Bot Forms) envía respuestas de prueba a tu propio Google Form para revisarlo antes de compartirlo: aleatorias, fijas, por porcentajes o con IA. Hecho en Lima, Perú.",
   keywords:
-    "rellenar google forms automaticamente, bot google forms, llenar formularios con IA, google forms bot peru",
+    "FormsBot, Bot Forms, probar google forms, respuestas de prueba google forms, bot google forms peru",
   alternates: { canonical: "https://bot-google-forms-servicio.vercel.app/sobre" },
   openGraph: {
+    siteName: "FormsBot",
     type: "website",
-    title: "FormsBot — Google Forms Bot con IA",
-    description: "Rellena tu Google Form en segundos con IA. Respuestas reales, no genéricas.",
+    title: "Sobre FormsBot — Prueba tu propio Google Form",
+    description: "Respuestas de prueba para revisar tu Google Form antes de compartirlo.",
     url: "https://bot-google-forms-servicio.vercel.app/sobre",
     images: ["https://bot-google-forms-servicio.vercel.app/soft.png"],
   },

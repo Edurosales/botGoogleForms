@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     template: "%s · FormsBot",
   },
   applicationName: "FormsBot",
+  // Nombre que Google muestra sobre el resultado (sin esto ponía "Vercel", por el dominio).
+  openGraph: { siteName: "FormsBot", type: "website" },
   description:
     "FormsBot (también conocido como Bot Forms) envía respuestas de prueba a tu propio Google Form: aleatorias, fijas, por porcentajes o con IA en 5 idiomas, siguiendo cada sección. La primera prueba es gratis.",
   keywords: ["FormsBot", "Bot Forms", "BotForms", "Forms Bot", "bot para Google Forms", "probar Google Forms", "respuestas de prueba", "Google Forms test"],
@@ -53,6 +55,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
         />
         <link rel="stylesheet" href="/styles.css" />
+        {/* Nombre del sitio para Google (https://developers.google.com/search/docs/appearance/site-names). */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "FormsBot",
+              alternateName: ["Bot Forms", "Forms Bot", "BotForms"],
+              url: "https://bot-google-forms-servicio.vercel.app/",
+            }),
+          }}
+        />
       </head>
       <body>
         <LangProvider>
